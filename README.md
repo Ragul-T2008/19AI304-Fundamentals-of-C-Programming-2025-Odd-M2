@@ -15,7 +15,7 @@
   
   The program should display the average marks up to two decimal places and the corresponding grade. 
   
-# Date : 
+# Date : 22.10.2026
 # Aim:
  To build a C program that receives inputs for a student’s marks in three subjects, calculates the average, and determines the grade using nested if-else statements with safe floating-point comparisons.
 # Algorithm:
@@ -56,7 +56,49 @@
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+
+#define EPSILON 0.001f
+
+int main(void) {
+    float math, science, english, average;
+
+    // Input marks for three subjects
+    printf("Enter marks for Math: ");
+    scanf("%f", &math);
+
+    printf("Enter marks for Science: ");
+    scanf("%f", &science);
+
+    printf("Enter marks for English: ");
+    scanf("%f", &english);
+
+    // Calculate average using float division
+    average = (math + science + english) / 3.0f;
+
+    // Display average up to two decimal places
+    printf("\nAverage Marks: %.2f\n", average);
+
+    // Determine grade using nested if-else with safe floating-point comparisons
+    if (average >= (90.0f - EPSILON)) {
+        printf("Grade: A\n");
+    } else {
+        if (average >= (75.0f - EPSILON)) {
+            printf("Grade: B\n");
+        } else {
+            if (average >= (50.0f - EPSILON)) {
+                printf("Grade: C\n");
+            } else {
+                printf("Grade: F\n");
+            }
+        }
+    }
+
+    return 0;
+}
 # Output:
+<img width="512" height="257" alt="Screenshot 2026-12-20 132337" src="https://github.com/user-attachments/assets/3ac234b8-8e0d-41e1-9eda-d71274a856a6" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -88,7 +130,23 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    int number = 15;
+    int i;
+
+    printf("Multiplication Table of %d:\n", number);
+
+    for (i = 1; i <= 10; i++) {
+        printf("%d x %d = %d\n", number, i, number * i);
+    }
+
+    return 0;
+}
 # Output:
+<img width="312" height="418" alt="Screenshot 2026-12-20 132731" src="https://github.com/user-attachments/assets/66d6a774-941a-419b-8d50-c4dd84fee7ea" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -131,7 +189,41 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    int n, i = 2, f = 0;
+
+    // Input the number from the user
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    // Numbers less than or equal to 1 are not prime
+    if (n <= 1) {
+        f = 1;
+    } else {
+        // Check divisibility using a while loop
+        while (i <= n - 1) {
+            if (n % i == 0) {
+                f = 1;
+                break;
+            }
+            i++;
+        }
+    }
+
+    // Display the result
+    if (f == 0) {
+        printf("%d is a prime number.\n", n);
+    } else {
+        printf("%d is not a prime number.\n", n);
+    }
+
+    return 0;
+}
 # Output:
+<img width="375" height="145" alt="Screenshot 2026-12-20 133001" src="https://github.com/user-attachments/assets/40b55d13-fd08-4a0c-afe1-5f869c721936" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -179,7 +271,48 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    int i, j, n, k;
+
+    // Input the value of n
+    printf("Enter the value of n: ");
+    scanf("%d", &n);
+
+    // Outer loop for each row
+    for (i = 1; i <= n; i++) {
+        // First half: increasing numbers or spaces
+        for (j = i; j <= n; j++) {
+            if (i == 1 || j == i) {
+                printf("%d", j);
+            } else {
+                printf(" ");
+            }
+        }
+
+        // Starting value for the decreasing second half
+        k = j - 2;
+
+        // Second half: decreasing numbers or spaces
+        for (j = 1; j <= i - 1; j++) {
+            if (i == n || j == i - 1) {
+                printf("%d", k);
+            } else {
+                printf(" ");
+            }
+            k--;
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
 # Output:
+
+<img width="425" height="260" alt="Screenshot 2026-12-20 133159" src="https://github.com/user-attachments/assets/74e2b393-4e19-40ab-bba7-f7c51132b76d" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -232,6 +365,38 @@ Thus, the program was implemented and executed successfully, and the required ou
   Decrease i by 1 and go back to Step 6.
 ### Step 8:
   Stop
+#Program:
+#include <stdio.h>
+
+int main(void) {
+    int i, j;
+
+    // Print 0 on the first line
+    printf("0\n");
+
+    // Loop from i = 7 down to 1
+    for (i = 7; i >= 1; i--) {
+        // Increasing sequence from i to 7
+        for (j = i; j <= 7; j++) {
+            printf("%d ", j);
+        }
+
+        // Center 0
+        printf("0 ");
+
+        // Decreasing sequence from 7 down to i
+        for (j = 7; j >= i; j--) {
+            printf("%d ", j);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+#Output:
+<img width="501" height="320" alt="Screenshot 2026-12-20 140745" src="https://github.com/user-attachments/assets/42350b16-d2e5-42a1-9703-4528fdd19a8c" />
+
 # Result:
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
